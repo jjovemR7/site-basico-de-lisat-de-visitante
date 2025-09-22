@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo</title>
+</head>
+<body>
+    <h1>Lista de Convidados</h1>
+
+    {% if convidados %}
+        <ul>
+            {% for convidado in convidados %}
+                <li>
+                    {{ convidado[1] }}
+                    <form action="{{ url_for('remover_convidado', convidado_id=convidado[0]) }}" method="post" style="display:inline;">
+                        <button type="submit">Remover</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum convidado confirmado ainda.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('logout') }}">Sair</a>
+</body>
+</html>
